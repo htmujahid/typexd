@@ -7,29 +7,6 @@ body {
   text-align: center;
 }
 
-nav {
-  padding: 1rem;
-  background-color: #282c34;
-}
-
-nav > a {
-  display: inline-block;
-  margin: 0 0.125rem;
-  padding: 0.4rem 0.75rem;
-  border-radius: 0.5rem;
-  color: #93c5fd;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
-}
-
-nav > a:hover {
-  background-color: rgb(255 255 255 / 10%);
-  color: #dbeafe;
-}
-
 main {
   padding: 3rem 1rem;
 }
