@@ -1,0 +1,19 @@
+{
+  "name": "typexd",
+  "short_name": "typexd",
+  "description": "A realistic typewriter for free writing in your browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#8d9d8b",
+  "theme_color": "#8d9d8b",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

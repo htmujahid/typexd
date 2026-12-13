@@ -1,0 +1,90 @@
+@import '@ui-sdk/core/layer.css';
+@import '@fontsource/courier-prime/400.css';
+@import '@fontsource/courier-prime/700.css';
+@import '@fontsource/special-elite/400.css';
+@import '@ui-sdk/core/web.css';
+@import './machine.css';
+
+:root {
+  color-scheme: light;
+  --desk: #8d9d8b;
+  --paper: #f2e8d0;
+  --paper-back: #e3d7bb;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.7 .25' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  --ink: #1d1712;
+  --ribbon: #8f1c10;
+  --ribbon-foreground: #fbf4e0;
+  --rim: #e4e1da #a8a59e #84817a #c8c5be;
+  --glass: radial-gradient(
+    ellipse at 34% 18%,
+    rgb(255 255 255 / 0.95),
+    transparent 44%
+  );
+  --ui-background: var(--desk);
+  --ui-foreground: var(--ink);
+  --ui-primary: var(--ui-foreground);
+  --ui-primary-foreground: var(--ui-background);
+  --ui-ring: var(--ink);
+  --ui-ring-border: var(--ink);
+  --ui-font-sans: 'Courier Prime', 'Courier New', Courier, monospace;
+  --ui-font-size: 0.9375rem;
+  --ui-radius: 0.5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--desk);
+  color: var(--ui-foreground);
+  font-family: var(--ui-font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.page,
+.page-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.page {
+  box-sizing: border-box;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 1.25rem 1rem 1.5rem;
+
+  & h1 {
+    margin: 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.625rem;
+    line-height: 1.2;
+  }
+}
+
+.page-main {
+  position: relative;
+}
+
+.status-line {
+  min-height: 3rem;
+  margin: 0;
+  text-align: center;
+}
+
+.typing-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 1rem;
+  resize: none;
+}
+
+[data-slot='tooltip-content'] {
+  box-shadow: none;
+}

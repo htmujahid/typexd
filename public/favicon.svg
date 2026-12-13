@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <linearGradient id="rim" x2="0.6" y2="1">
+    <stop stop-color="#f6f3ec" />
+    <stop offset="1" stop-color="#77736b" />
+  </linearGradient>
+  <circle cx="32" cy="32" r="31" fill="#1d1712" />
+  <circle cx="32" cy="32" r="28" fill="url(#rim)" />
+  <circle cx="32" cy="32" r="23" fill="#f8f0dc" />
+  <path d="M18 18H46V28H41.5V23.5H35V41.5H40V46H24V41.5H29V23.5H22.5V28H18Z" fill="#1d1712" />
+</svg>
