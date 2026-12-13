@@ -94,6 +94,7 @@ export default function App() {
         <textarea
           class="typing-input"
           aria-label="Write on the page"
+          inputmode="none"
           autocapitalize="off"
           autocomplete="off"
           autocorrect="off"
@@ -103,6 +104,7 @@ export default function App() {
           onKeyDown={keys.onKeyDown}
           onKeyUp={keys.onKeyUp}
           onInput={keys.onInput}
+          onCompositionStart={keys.onCompositionStart}
           onCompositionEnd={keys.onCompositionEnd}
           onCopy={(event) => {
             event.preventDefault();

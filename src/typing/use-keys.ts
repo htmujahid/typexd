@@ -31,6 +31,7 @@ export function useKeys(handlers: Handlers) {
   const [shiftOnce, setShiftOnce] = createSignal(false);
   const [shiftLocked, setShiftLocked] = createSignal(false);
   let tabLeaves = false;
+  let typedWhileComposing = false;
 
   const hold = (source: string, name: string) =>
     setHeld((keys) => ({ ...keys, [source]: name }));
@@ -42,6 +43,7 @@ export function useKeys(handlers: Handlers) {
     );
 
   const send = (character: string, at: number) => {
+    typedWhileComposing = true;
     const shift = shiftOnce() !== shiftLocked();
     setShiftOnce(false);
     handlers.onText(shift ? toShifted(character) : character, at);
@@ -114,14 +116,17 @@ export function useKeys(handlers: Handlers) {
     if (event.isComposing) return;
     if (event.inputType === 'deleteContentBackward') handlers.onMove('left');
     else if (event.inputType === 'insertLineBreak') handlers.onEnter();
-    else if (event.data) handlers.onText(event.data);
+    else if (event.data) {
+      typedWhileComposing = true;
+      handlers.onText(event.data);
+    }
     event.currentTarget.value = ' ';
   };
 
   const onCompositionEnd = (
     event: CompositionEvent & { currentTarget: HTMLTextAreaElement },
   ) => {
-    if (event.data) handlers.onText(event.data);
+    if (event.data && !typedWhileComposing) handlers.onText(event.data);
     event.currentTarget.value = ' ';
   };
 
@@ -150,6 +155,9 @@ export function useKeys(handlers: Handlers) {
       letGo(event.code);
     },
     onInput,
+    onCompositionStart: () => {
+      typedWhileComposing = false;
+    },
     onCompositionEnd,
   };
 }
