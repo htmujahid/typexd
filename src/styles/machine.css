@@ -15,6 +15,16 @@
   height: 0;
 }
 
+.flat-drawing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+
 .machine-view {
   position: absolute;
   top: calc(570px * var(--scale));
@@ -71,7 +81,6 @@
 :is(
   .face,
   .cylinder,
-  .base-ring,
   .key-lever,
   .key-stem,
   .space-front,
@@ -88,7 +97,7 @@
 .face {
   box-sizing: border-box;
   background:
-    var(--shading, linear-gradient(transparent, transparent)), var(--surface);
+    var(--shading, linear-gradient(transparent, transparent)), var(--body);
 
   &.side {
     --shading: linear-gradient(
@@ -97,43 +106,6 @@
       rgb(0 0 0 / 0.4) 75%
     );
   }
-}
-
-.face-rounded:not(.side) {
-  background:
-    linear-gradient(
-      90deg,
-      rgb(0 0 0 / 0.5),
-      rgb(255 255 255 / 0.22) 24%,
-      transparent 48%,
-      rgb(0 0 0 / 0.12) 70%,
-      rgb(0 0 0 / 0.5)
-    ),
-    var(--shading), var(--surface);
-}
-
-.material-body {
-  --surface: var(--body);
-}
-
-.material-metal {
-  --surface: linear-gradient(
-    97deg,
-    #a39f96,
-    #cbc7be 18%,
-    #aaa69d 37%,
-    #d7d3ca 58%,
-    #a7a39a 80%,
-    #bcb8af
-  );
-}
-
-.side.material-metal {
-  --surface: #b5b1a8;
-}
-
-.material-rubber {
-  --surface: #1b1a18;
 }
 
 .cylinder,
@@ -193,22 +165,6 @@
 
 .cylinder-end.cylinder-metal {
   --roundness: linear-gradient(120deg, #dedad1, #6d6961);
-}
-
-.base-ring {
-  box-sizing: border-box;
-  border: 24px solid var(--body);
-  border-top: 0;
-  border-radius: 0 0 26px 26px;
-  transform-origin: 0 0;
-}
-
-.base-ring-top {
-  border-color: #23211e;
-}
-
-.base-ring-edge {
-  border-color: #7d7971;
 }
 
 .part {

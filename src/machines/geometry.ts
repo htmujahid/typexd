@@ -41,7 +41,7 @@ const shade = (light: number, angle: number) => {
 export interface Strip {
   front: Point;
   back: Point;
-  shading: string;
+  shades: readonly [top: string, bottom: string];
   facesViewer: boolean;
 }
 
@@ -73,7 +73,7 @@ export function buildStrips(profile: readonly Point[]): Strip[] {
     return {
       front: segment.front,
       back: segment.back,
-      shading: `linear-gradient(${top}, ${bottom})`,
+      shades: [top, bottom],
       facesViewer: segment.facing > -0.05,
     };
   });

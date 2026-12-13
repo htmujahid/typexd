@@ -144,7 +144,6 @@ export function Carriage(props: CarriageProps) {
           [-146, 208],
         ]}
         width={width + 40}
-        material="body"
       />
       <Extrusion
         profile={[
@@ -160,7 +159,6 @@ export function Carriage(props: CarriageProps) {
           ),
         ]}
         width={width - 12}
-        material="body"
       />
 
       <Cylinder
@@ -173,12 +171,7 @@ export function Carriage(props: CarriageProps) {
       <For each={SIDES}>
         {(side) => (
           <>
-            <Extrusion
-              profile={END_PLATE}
-              width={7}
-              x={side * (END + 8)}
-              material="body"
-            />
+            <Extrusion profile={END_PLATE} width={7} x={side * (END + 8)} />
             <Cylinder
               center={center}
               radius={6}

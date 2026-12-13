@@ -5,8 +5,6 @@ interface Props {
   profile: readonly Point[];
   width: number;
   x?: number;
-  material: 'body' | 'metal' | 'rubber';
-  rounded?: boolean;
   openEnds?: boolean;
 }
 
@@ -27,11 +25,7 @@ export default function Extrusion(props: Props) {
       <For each={strips()}>
         {(strip) => (
           <div
-            class={[
-              'face',
-              `material-${props.material}`,
-              { 'face-rounded': Boolean(props.rounded) },
-            ]}
+            class="face"
             style={{
               ...planeStyle(
                 strip.front,
@@ -40,7 +34,7 @@ export default function Extrusion(props: Props) {
                 x(),
                 OVERLAP,
               ),
-              '--shading': strip.shading,
+              '--shading': `linear-gradient(${strip.shades.join(', ')})`,
             }}
           />
         )}
@@ -48,7 +42,7 @@ export default function Extrusion(props: Props) {
       <For each={sides()}>
         {(side) => (
           <div
-            class={['face', 'side', `material-${props.material}`]}
+            class="face side"
             style={sideStyle(props.profile, x() + (side * props.width) / 2)}
           />
         )}

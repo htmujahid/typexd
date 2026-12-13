@@ -19,6 +19,7 @@ import { buildTrains } from './key-places';
 import Keyboard from './Keyboard';
 import Links from './Links';
 import Ribbon from './Ribbon';
+import Scale from './Scale';
 import Spools from './Spools';
 import TypeBasket from './TypeBasket';
 
@@ -137,9 +138,7 @@ export default function Machine(props: Props) {
             <stop offset="1" stop-color="#5f5b54" />
           </linearGradient>
         </svg>
-        <div class="machine-world">
-          <FrameBack rings={props.rings} />
-        </div>
+        <FrameBack rings={props.rings} />
         <div class="machine-world">
           <Carriage
             paper={props.paper}
@@ -166,8 +165,9 @@ export default function Machine(props: Props) {
           <Spools strokes={props.strike.count} />
           <Ribbon ink={props.controls.ink} strike={props.strike} />
         </div>
+        <FrameFront />
         <div class="machine-world">
-          <FrameFront controls={props.controls} />
+          <Scale controls={props.controls} />
           <ControlBar controls={props.controls} />
           <Keyboard pressed={props.pressed} controls={props.controls} />
         </div>
