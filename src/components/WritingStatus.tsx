@@ -6,6 +6,15 @@ interface Props {
   focused: boolean;
 }
 
+function SmallScreenHint() {
+  return (
+    <span class="small-screen">
+      Tap the keys to write. Backspace only steps back, so type x over a
+      mistake. For smoother typing, use a larger screen.
+    </span>
+  );
+}
+
 export default function WritingStatus(props: Props) {
   return (
     <p class="status-line">
@@ -23,16 +32,23 @@ export default function WritingStatus(props: Props) {
           arrow, to roll in a new sheet.
         </Match>
         <Match when={!props.focused}>
-          Press the typewriter's keys, or click its paper to use your keyboard.
+          <SmallScreenHint />
+          <span class="large-screen">
+            Press the typewriter's keys, or click its paper to use your
+            keyboard.
+          </span>
         </Match>
         <Match when={props.writing.atPageEnd()}>
           Last line of the page. The paper release, on the right, takes the
           sheet out.
         </Match>
         <Match when={props.writing.isEmpty()}>
-          Write anything, and press Enter when the bell rings. Backspace only
-          steps back: type x over a mistake, or the same letter for bold.
-          Escape, then Tab, reaches the typewriter's parts.
+          <SmallScreenHint />
+          <span class="large-screen">
+            Write anything, and press Enter when the bell rings. Backspace only
+            steps back: type x over a mistake, or the same letter for bold.
+            Escape, then Tab, reaches the typewriter's parts.
+          </span>
         </Match>
         <Match when={props.writing.isOverPage()}>
           Typing over the page. x crosses out, the same letter makes it bold, _
