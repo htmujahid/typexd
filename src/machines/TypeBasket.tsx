@@ -65,7 +65,11 @@ export default function TypeBasket(props: Props) {
       );
       animate(
         elements[bar],
-        { opacity: [0, 1, 0], offset: [0.2, 0.4, 0.6] },
+        {
+          visibility: Array<string>(5).fill('visible'),
+          opacity: [0, 0, 1, 0, 0],
+          offset: [0, 0.2, 0.4, 0.6, 1],
+        },
         { duration: STRIKE_TIME, pseudoElement: '::before' },
       );
     },

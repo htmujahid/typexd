@@ -1,5 +1,4 @@
 import { bindDrag, dragThreshold } from '@ui-sdk/core';
-import { clamp } from '@ui-sdk/core/number';
 import {
   createEffect,
   createMemo,
@@ -39,7 +38,6 @@ const DESIGN_HEIGHT = 840;
 const SPACE_ABOVE = 168;
 const MIN_SCALE = 0.44;
 const MAX_SCALE = 1.25;
-const MAX_TURN = 38;
 
 const TRAINS = buildTrains();
 
@@ -48,8 +46,6 @@ export default function Machine(props: Props) {
   let view!: HTMLDivElement;
   const [width, setWidth] = createSignal(DESIGN_WIDTH);
   const [windowHeight, setWindowHeight] = createSignal(900);
-  const [turn, setTurn] = createSignal(0);
-  const [dragging, setDragging] = createSignal(false);
 
   const scale = createMemo(() => {
     const fit = Math.min(
@@ -99,37 +95,25 @@ export default function Machine(props: Props) {
     };
   });
 
-  const turnBy = (distance: number) => {
-    setDragging(true);
-    setTurn(clamp(distance * 0.15, -MAX_TURN, MAX_TURN));
-  };
-
-  const startSlide = () => {
-    const { line, column } = props.paper;
-    let last = column;
-    return (distance: number) => {
-      const next = column - Math.round(distance / (CHARACTER_WIDTH * scale()));
-      if (next === last) return;
-      last = next;
-      props.controls.onMoveTo(line, next);
-    };
-  };
-
   let stopDrag: (() => void) | undefined;
   onCleanup(() => stopDrag?.());
 
   const startDrag = (event: PointerEvent) => {
     if (event.button !== 0) return;
-    const onCarriage = (event.target as Element).closest('.carriage');
-    const drag = onCarriage ? startSlide() : turnBy;
+    if (!(event.target as Element).closest('.carriage')) return;
+    const { line, column } = props.paper;
+    let last = column;
     stopDrag?.();
     stopDrag = bindDrag(stage, event, {
       threshold: dragThreshold,
-      onMove: ({ x }) => drag(x - event.clientX),
-      onEnd: () => {
-        setDragging(false);
-        setTurn(0);
+      onMove: ({ x }) => {
+        const distance = (x - event.clientX) / (CHARACTER_WIDTH * scale());
+        const next = column - Math.round(distance);
+        if (next === last) return;
+        last = next;
+        props.controls.onMoveTo(line, next);
       },
+      onEnd: () => {},
     });
   };
 
@@ -137,10 +121,8 @@ export default function Machine(props: Props) {
     <div
       class="stage"
       ref={stage}
-      data-dragging={dragging() ? '' : undefined}
       style={{
         '--scale': String(scale()),
-        '--turn': `${turn()}deg`,
       }}
       onPointerDown={startDrag}
       onMouseDown={(event) => event.preventDefault()}

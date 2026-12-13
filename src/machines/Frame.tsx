@@ -17,6 +17,7 @@ const SIDES = [-1, 1].map((side) => side * (WIDTH / 2 - SIDE / 2));
 
 const at = (height: number) => FLOOR + height;
 
+const RING_DEPTH = 90;
 const BASE_RINGS = [
   { height: 3, inset: 0 },
   { height: 11, inset: 0 },
@@ -47,16 +48,13 @@ const foot = (z: number): Point[] => [
   [z - 20, at(-9)],
 ];
 
-function BaseRings(props: { part: 'front' | 'back' }) {
-  const depth = (inset: number) =>
-    (props.part === 'front' ? FRONT : -BACK) - inset;
+function BaseRings() {
   return (
     <For each={BASE_RINGS}>
       {(ring, index) => (
         <div
           class={[
             'base-ring',
-            `base-${props.part}-ring`,
             {
               'base-ring-edge': index() === BASE_RINGS.length - 2,
               'base-ring-top': index() === BASE_RINGS.length - 1,
@@ -64,8 +62,8 @@ function BaseRings(props: { part: 'front' | 'back' }) {
           ]}
           style={{
             width: `${WIDTH - ring.inset * 2}px`,
-            height: `${depth(ring.inset)}px`,
-            transform: `translate3d(${ring.inset - WIDTH / 2}px, ${-at(ring.height)}px, ${props.part === 'front' ? 0 : BACK + ring.inset}px) rotateX(90deg)`,
+            height: `${RING_DEPTH - ring.inset}px`,
+            transform: `translate3d(${ring.inset - WIDTH / 2}px, ${-at(ring.height)}px, ${FRONT - RING_DEPTH}px) rotateX(90deg)`,
           }}
         />
       )}
@@ -84,7 +82,7 @@ const ARM = bar(
       [116, 236],
       [102, 294],
     ],
-    7,
+    4,
   ),
   POST,
 ).map(([z, y]): Point => [z, Math.max(y, at(BASE) - 1)]);
@@ -92,7 +90,6 @@ const ARM = bar(
 export function FrameBack(props: { rings: number }) {
   return (
     <>
-      <BaseRings part="back" />
       <For each={SIDES}>
         {(x) => (
           <>
@@ -153,7 +150,7 @@ export function FrameBack(props: { rings: number }) {
         openEnds
         material="body"
       />
-      <BaseRings part="front" />
+      <BaseRings />
       <div
         class="face material-body"
         style={planeStyle(

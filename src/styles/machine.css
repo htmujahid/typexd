@@ -5,13 +5,8 @@
   height: calc(840px * var(--scale));
   margin-inline: calc(50% - 50vw);
   overflow-x: clip;
-  cursor: grab;
   touch-action: pan-y;
   user-select: none;
-
-  &[data-dragging] {
-    cursor: grabbing;
-  }
 }
 
 .finishes {
@@ -35,13 +30,8 @@
   position: absolute;
   width: 0;
   height: 0;
-  transform: rotateX(-32deg) rotateY(var(--turn));
+  transform: rotateX(-32deg);
   transform-style: preserve-3d;
-  transition: transform 450ms cubic-bezier(0.2, 0.8, 0.3, 1);
-
-  .stage[data-dragging] & {
-    transition: none;
-  }
 
   & > *,
   & .carriage > *,
@@ -208,16 +198,9 @@
 .base-ring {
   box-sizing: border-box;
   border: 24px solid var(--body);
-  transform-origin: 0 0;
-}
-
-.base-front-ring {
   border-top: 0;
   border-radius: 0 0 26px 26px;
-}
-
-.base-back-ring {
-  border-bottom: 0;
+  transform-origin: 0 0;
 }
 
 .base-ring-top {
@@ -494,11 +477,11 @@
   border-radius: 2px;
   background: linear-gradient(#f3f0e9, #8f8b82);
   content: '';
-  opacity: 0;
+  visibility: hidden;
 }
 
 .type-bar[data-jammed]::before {
-  opacity: 1;
+  visibility: visible;
 }
 
 .jammed-bars {

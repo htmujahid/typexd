@@ -74,7 +74,7 @@ export function buildStrips(profile: readonly Point[]): Strip[] {
       front: segment.front,
       back: segment.back,
       shading: `linear-gradient(${top}, ${bottom})`,
-      facesViewer: segment.facing > 0,
+      facesViewer: segment.facing > -0.05,
     };
   });
 }

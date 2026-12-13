@@ -14,11 +14,13 @@ const OVERLAP = 1;
 
 export default function Extrusion(props: Props) {
   const strips = createMemo(() =>
-    buildStrips(props.profile).filter(
-      (strip) => strip.facesViewer || !props.openEnds,
-    ),
+    buildStrips(props.profile).filter((strip) => strip.facesViewer),
   );
   const x = () => props.x ?? 0;
+  const sides = () =>
+    props.openEnds
+      ? []
+      : [-1, 1].filter((side) => side * x() + props.width / 2 < 0);
 
   return (
     <>
@@ -43,7 +45,7 @@ export default function Extrusion(props: Props) {
           />
         )}
       </For>
-      <For each={props.openEnds ? [] : [-1, 1]}>
+      <For each={sides()}>
         {(side) => (
           <div
             class={['face', 'side', `material-${props.material}`]}

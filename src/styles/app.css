@@ -72,6 +72,15 @@ body {
   min-height: 3rem;
   margin: 0;
   text-align: center;
+
+  @media (width < 40rem) {
+    min-height: 6.5625rem;
+    font-size: 0.875rem;
+  }
+
+  @media (width < 22rem) {
+    min-height: 7.875rem;
+  }
 }
 
 .typing-input {
